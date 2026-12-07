@@ -1,0 +1,924 @@
+0000 L002 display_mode 800, 600, 16
+0004 L005 clear_screen 
+0005 L006 sync_rate 45
+0007 L007 hide_mouse 
+0008 L008 autocam_off 
+0009 L009 rgb v0, 0, 0, 0
+0014 L009 backdrop_color v0
+0016 L010 backdrop_on 
+0017 L011 disable_escape_key 
+0018 L014 open_read 17, 'Screen_Selection\\Data.txt'
+0021 L015 read_string 17, v7000
+0024 L016 val v1000, v7000
+0027 L016 float_to_int v3000, v1000
+0030 L017 close_file 17
+0032 L020 load_sound 'sounds\\Music.mp3', 17
+0035 L021 play_sound 17
+0037 L021 loop_sound 17
+0039 L021 sound_volume 17, 30
+0042 L025 load_sound 'sounds\\LetsGo.wav', 19
+0045 L026 load_sound 'sounds\\Error.wav', 20
+0048 L027 load_sound 'sounds/click.wav', 21
+0051 L028 load_sound 'sounds/ready.wav', 22
+0054 L029 load_sound 'sounds/set.wav', 23
+0057 L030 load_sound 'sounds/go.wav', 24
+0060 L031 load_sound 'sounds/LevelCompleted.wav', 25
+0063 L032 load_sound 'sounds/MetalClang.wav', 27
+0066 L033 load_sound 'sounds/MetalClang01.wav', 28
+0069 L034 load_sound 'sounds/MetalClang02.wav', 29
+0072 L035 load_sound 'sounds/spring.wav', 30
+0075 L035 sound_volume 30, 60
+0078 L036 load_sound 'sounds/spring01.wav', 31
+0081 L036 sound_volume 31, 60
+0084 L037 load_sound 'sounds/spring02.wav', 32
+0087 L037 sound_volume 32, 60
+0090 L038 load_sound 'sounds/RailTracks.wav', 37
+0093 L039 load_sound 'sounds/Tito_arrrrr.wav', 38
+0096 L040 load_sound 'sounds/CartBrake.wav', 39
+0099 L044 copy_word v3001, 0
+0102 L046 autocam_on 
+0103 L047 load_bitmap_zero 'Screen_Selection\\Logo.JPG'
+0105 L047 wait_key 
+0106 L048 add_int v0, v3001, 1
+0110 L048 copy_word v3001, v0
+0113 L049 escape_key v0
+0115 L049 equal_int v1, v0, 1
+0119 L049 space_key v2
+0121 L049 equal_int v3, v2, 1
+0125 L049 return_key v4
+0127 L049 equal_int v5, v4, 1
+0131 L049 or_int v6, v1, v3
+0135 L049 or_int v7, v6, v5
+0139 L049 if_false v7, @146
+0142 L049 wait 200
+0144 L049 goto @159
+0146 L050 greater_int v0, v3001, 20
+0150 L050 if_false v0, @157
+0153 L050 wait 250
+0155 L050 goto @159
+0157 L051 goto @102
+0159 L054 autocam_off 
+0160 L055 clear_screen 
+0161 L063 int_to_float v1000, 10
+0164 L063 int_to_float v1001, 5000
+0167 L063 camera_range v1000, v1001
+0170 L064 fog_distance 6000
+0172 L066 load_object 'Screen_Selection\\MainScreen.X', 5071
+0175 L066 object_flags 5071, 1, 1, 1, 1, 0
+0182 L067 load_object 'Screen_Selection\\Level2.X', 5072
+0185 L067 object_flags 5072, 1, 0, 1, 1, 0
+0192 L068 load_object 'Screen_Selection\\Level3.X', 5073
+0195 L068 object_flags 5073, 1, 0, 1, 1, 0
+0202 L069 load_object 'Screen_Selection\\Level4.X', 5074
+0205 L069 object_flags 5074, 1, 0, 1, 1, 0
+0212 L070 load_object 'Screen_Selection\\Level5.X', 5075
+0215 L070 object_flags 5075, 1, 0, 1, 1, 0
+0222 L071 load_object 'Screen_Selection\\Level6.X', 5076
+0225 L071 object_flags 5076, 1, 0, 1, 1, 0
+0232 L072 subtract_int v0, 1, 1
+0236 L072 copy_word v3002, v0
+0239 L072 for_step v3002, 5, 1, @253
+0244 L072 add_int v0, 5070, v3002
+0248 L072 show_object v0
+0250 L072 next v3002, @239
+0253 L073 copy_word v3003, 5000
+0256 L074 int_to_float v1000, v3004
+0259 L074 int_to_float v1001, v3003
+0262 L074 int_to_float v1002, -5000
+0265 L074 position_object 5071, v1000, v1001, v1002
+0270 L075 int_to_float v1000, v3004
+0273 L075 int_to_float v1001, v3003
+0276 L075 int_to_float v1002, -5000
+0279 L075 position_object 5072, v1000, v1001, v1002
+0284 L076 int_to_float v1000, v3004
+0287 L076 int_to_float v1001, v3003
+0290 L076 int_to_float v1002, -5000
+0293 L076 position_object 5073, v1000, v1001, v1002
+0298 L077 int_to_float v1000, v3004
+0301 L077 int_to_float v1001, v3003
+0304 L077 int_to_float v1002, -5000
+0307 L077 position_object 5074, v1000, v1001, v1002
+0312 L078 int_to_float v1000, v3004
+0315 L078 int_to_float v1001, v3003
+0318 L078 int_to_float v1002, -5000
+0321 L078 position_object 5075, v1000, v1001, v1002
+0326 L079 int_to_float v1000, v3004
+0329 L079 int_to_float v1001, v3003
+0332 L079 int_to_float v1002, -5000
+0335 L079 position_object 5076, v1000, v1001, v1002
+0340 L080 wait 100
+0342 L080 int_to_float v1000, 0
+0345 L080 int_to_float v1001, v3003
+0348 L080 add_int v0, -4900, 30
+0352 L080 int_to_float v1002, v0
+0355 L080 position_camera v1000, v1001, v1002
+0359 L080 int_to_float v1000, 0
+0362 L080 int_to_float v1001, v3003
+0365 L080 int_to_float v1002, -5025
+0368 L080 point_camera v1000, v1001, v1002
+0372 L081 equal_int v0, v3000, 2
+0376 L081 if_false v0, @381
+0379 L081 hide_object 5072
+0381 L082 equal_int v0, v3000, 3
+0385 L082 if_false v0, @392
+0388 L082 hide_object 5072
+0390 L082 hide_object 5073
+0392 L083 equal_int v0, v3000, 4
+0396 L083 if_false v0, @405
+0399 L083 hide_object 5072
+0401 L083 hide_object 5073
+0403 L083 hide_object 5074
+0405 L084 equal_int v0, v3000, 5
+0409 L084 if_false v0, @420
+0412 L084 hide_object 5072
+0414 L084 hide_object 5073
+0416 L084 hide_object 5074
+0418 L084 hide_object 5075
+0420 L085 equal_int v0, v3000, 6
+0424 L085 if_false v0, @437
+0427 L085 hide_object 5072
+0429 L085 hide_object 5073
+0431 L085 hide_object 5074
+0433 L085 hide_object 5075
+0435 L085 hide_object 5076
+0437 L086 wait 200
+0439 L090 scancode v0
+0441 L090 equal_int v1, v0, 2
+0445 L090 if_false v1, @455
+0448 L090 play_sound 21
+0450 L090 copy_word v3005, 1
+0453 L090 goto @616
+0455 L091 scancode v0
+0457 L091 equal_int v1, v0, 3
+0461 L091 if_false v1, @484
+0464 L092 greater_equal_int v0, v3000, 2
+0468 L092 if_false v0, @480
+0471 L093 play_sound 21
+0473 L093 copy_word v3005, 2
+0476 L093 goto @616
+0478 L094 else @484
+0480 L095 play_sound 20
+0482 L095 wait 200
+0484 L098 scancode v0
+0486 L098 equal_int v1, v0, 4
+0490 L098 if_false v1, @513
+0493 L099 greater_equal_int v0, v3000, 3
+0497 L099 if_false v0, @509
+0500 L100 play_sound 21
+0502 L100 copy_word v3005, 3
+0505 L100 goto @616
+0507 L101 else @513
+0509 L102 play_sound 20
+0511 L102 wait 200
+0513 L105 scancode v0
+0515 L105 equal_int v1, v0, 5
+0519 L105 if_false v1, @542
+0522 L106 greater_equal_int v0, v3000, 4
+0526 L106 if_false v0, @538
+0529 L107 play_sound 21
+0531 L107 copy_word v3005, 4
+0534 L107 goto @616
+0536 L108 else @542
+0538 L109 play_sound 20
+0540 L109 wait 200
+0542 L112 scancode v0
+0544 L112 equal_int v1, v0, 6
+0548 L112 if_false v1, @571
+0551 L113 greater_equal_int v0, v3000, 5
+0555 L113 if_false v0, @567
+0558 L114 play_sound 21
+0560 L114 copy_word v3005, 5
+0563 L114 goto @616
+0565 L115 else @571
+0567 L116 play_sound 20
+0569 L116 wait 200
+0571 L119 scancode v0
+0573 L119 equal_int v1, v0, 7
+0577 L119 if_false v1, @600
+0580 L120 greater_equal_int v0, v3000, 6
+0584 L120 if_false v0, @596
+0587 L121 play_sound 21
+0589 L121 copy_word v3005, 6
+0592 L121 goto @616
+0594 L122 else @600
+0596 L123 play_sound 20
+0598 L123 wait 200
+0600 L128 escape_key v0
+0602 L128 equal_int v1, v0, 1
+0606 L128 if_false v1, @614
+0609 L129 play_sound 21
+0611 L129 wait 200
+0613 L129 end 
+0614 L133 goto @439
+0616 L139 play_sound 19
+0618 L153 add_int v0, v3006, 1
+0622 L153 copy_word v3006, v0
+0625 L154 ambient_light 20
+0627 L155 make_light 1
+0629 L156 rotate_light 1, 180, 180, 180
+0634 L160 copy_word v3007, 0
+0637 L161 rgb v0, v3007, v3007, v3007
+0642 L161 backdrop_color v0
+0644 L162 fog_on 
+0645 L162 rgb v0, v3007, v3007, v3007
+0650 L162 fog_color v0
+0652 L162 fog_distance 45000
+0654 L163 int_to_float v1000, 20
+0657 L163 int_to_float v1001, 50000
+0660 L163 camera_range v1000, v1001
+0663 L167 collision_on 
+0664 L173 load_bitmap 'Models/TitoMineCart.bmp', 2
+0667 L173 get_image 2, 0, 0, 256, 256
+0673 L174 load_object 'Models/TitoMineCartWheels.3ds', 33
+0676 L175 object_appearance 33, 1, 0, 1, 1, 1, 0, 1
+0685 L175 texture_object 33, 2
+0688 L176 int_to_float v1000, 1800
+0691 L176 int_to_float v1001, 1800
+0694 L176 int_to_float v1002, 1800
+0697 L176 scale_object 33, v1000, v1001, v1002
+0702 L177 stop_object 33
+0704 L177 loop_object 33, 0, 20
+0708 L178 object_speed 33, 40
+0711 L180 load_object 'Models/TitoMineCart.3ds', 34
+0714 L181 object_appearance 34, 1, 0, 1, 1, 1, 0, 1
+0723 L181 texture_object 34, 2
+0726 L182 int_to_float v1000, 1800
+0729 L182 int_to_float v1001, 1800
+0732 L182 int_to_float v1002, 1800
+0735 L182 scale_object 34, v1000, v1001, v1002
+0740 L183 play_object 34, 0, 0
+0744 L185 load_object 'Models/TitoMineCartData.3ds', 35
+0747 L186 object_appearance 35, 1, 0, 1, 1, 1, 0, 1
+0756 L186 texture_object 35, 2
+0759 L188 int_to_float v1000, 1800
+0762 L188 int_to_float v1001, 1800
+0765 L188 int_to_float v1002, 1800
+0768 L188 scale_object 35, v1000, v1001, v1002
+0773 L189 polygon_collision 35
+0775 L194 load_bitmap 'Hud\\Text1.bmp', 8
+0778 L194 get_image 8, 0, 0, 512, 512
+0784 L195 load_object 'Hud\\LevelCompleted.3ds', 24
+0787 L195 hide_object 24
+0789 L196 object_appearance 24, 1, 0, 1, 1, 1, 1, 1
+0798 L196 texture_object 24, 8
+0801 L196 int_to_float v1000, 150
+0804 L196 int_to_float v1001, 200
+0807 L196 int_to_float v1002, 150
+0810 L196 scale_object 24, v1000, v1001, v1002
+0815 L197 int_to_float v1000, 0
+0818 L197 int_to_float v1001, 0
+0821 L197 int_to_float v1002, 200
+0824 L197 position_object 24, v1000, v1001, v1002
+0829 L197 lock_object_on 24
+0831 L199 load_object 'Hud\\Ready.3ds', 25
+0834 L199 hide_object 25
+0836 L200 object_appearance 25, 1, 0, 1, 1, 1, 1, 1
+0845 L200 texture_object 25, 8
+0848 L200 int_to_float v1000, 120
+0851 L200 int_to_float v1001, 120
+0854 L200 int_to_float v1002, 120
+0857 L200 scale_object 25, v1000, v1001, v1002
+0862 L201 int_to_float v1000, 0
+0865 L201 int_to_float v1001, 0
+0868 L201 int_to_float v1002, 200
+0871 L201 position_object 25, v1000, v1001, v1002
+0876 L201 lock_object_on 25
+0878 L203 load_object 'Hud\\Set.3ds', 26
+0881 L203 hide_object 26
+0883 L204 object_appearance 26, 1, 0, 1, 1, 1, 1, 1
+0892 L204 texture_object 26, 8
+0895 L204 int_to_float v1000, 120
+0898 L204 int_to_float v1001, 120
+0901 L204 int_to_float v1002, 120
+0904 L204 scale_object 26, v1000, v1001, v1002
+0909 L205 int_to_float v1000, 0
+0912 L205 int_to_float v1001, 0
+0915 L205 int_to_float v1002, 200
+0918 L205 position_object 26, v1000, v1001, v1002
+0923 L205 lock_object_on 26
+0925 L207 load_object 'Hud\\Go.3ds', 27
+0928 L207 hide_object 27
+0930 L208 object_appearance 27, 1, 0, 1, 1, 1, 1, 1
+0939 L208 texture_object 27, 8
+0942 L208 int_to_float v1000, 120
+0945 L208 int_to_float v1001, 120
+0948 L208 int_to_float v1002, 120
+0951 L208 scale_object 27, v1000, v1001, v1002
+0956 L209 int_to_float v1000, 0
+0959 L209 int_to_float v1001, 0
+0962 L209 int_to_float v1002, 200
+0965 L209 position_object 27, v1000, v1001, v1002
+0970 L209 lock_object_on 27
+0972 L212 load_bitmap 'Hud\\number_font.bmp', 9
+0975 L212 get_image 9, 0, 0, 512, 512
+0981 L236 copy_word v3008, 95
+0984 L236 copy_word v3009, -80
+0987 L237 load_object 'HUD\\Speed.x', 387
+0990 L237 hide_object 387
+0992 L238 object_flags 387, 1, 0, 0, 1, 0
+0999 L239 int_to_float v1000, 120
+1002 L239 int_to_float v1001, 160
+1005 L239 int_to_float v1002, 100
+1008 L239 scale_object 387, v1000, v1001, v1002
+1013 L240 subtract_int v0, v3008, 222
+1017 L240 int_to_float v1000, v0
+1020 L240 subtract_int v1, v3009, 28
+1024 L240 int_to_float v1001, v1
+1027 L240 int_to_float v1002, 200
+1030 L240 position_object 387, v1000, v1001, v1002
+1035 L241 lock_object_on 387
+1037 L242 load_object 'HUD\\Speed_Meter.3ds', 388
+1040 L242 hide_object 388
+1042 L243 texture_object 388, 9
+1045 L243 object_flags 388, 1, 0, 0, 1, 0
+1052 L244 int_to_float v1000, 120
+1055 L244 int_to_float v1001, 160
+1058 L244 int_to_float v1002, 100
+1061 L244 scale_object 388, v1000, v1001, v1002
+1066 L245 subtract_int v0, v3008, 224
+1070 L245 int_to_float v1000, v0
+1073 L245 subtract_int v1, v3009, 32
+1077 L245 int_to_float v1001, v1
+1080 L245 int_to_float v1002, 201
+1083 L245 position_object 388, v1000, v1001, v1002
+1088 L246 lock_object_on 388
+1090 L254 equal_int v0, v3005, 1
+1094 L254 if_false v0, @1214
+1097 L256 load_bitmap 'Models/MineSystem.bmp', 3
+1100 L256 get_image 3, 0, 0, 256, 256
+1106 L257 load_object 'Models/MineCart_Level01_Data.3ds', 301
+1109 L258 object_appearance 301, 1, 0, 1, 1, 1, 1, 1
+1118 L258 texture_object 301, 3
+1121 L259 int_to_float v1000, 1000
+1124 L259 int_to_float v1001, 1000
+1127 L259 int_to_float v1002, 3000
+1130 L259 scale_object 301, v1000, v1001, v1002
+1135 L260 polygon_collision 301
+1137 L261 int_to_float v1000, 0
+1140 L261 rotate_object_y 301, v1000
+1143 L261 fix_object_pivot 301
+1145 L263 load_object 'Models/MineCart_Level01.x', 302
+1148 L264 object_appearance 302, 1, 0, 1, 1, 1, 1, 1
+1157 L265 int_to_float v1000, 1000
+1160 L265 int_to_float v1001, 1000
+1163 L265 int_to_float v1002, 3000
+1166 L265 scale_object 302, v1000, v1001, v1002
+1171 L267 load_object 'Models/MineCart_Level01_End.3ds', 303
+1174 L268 object_appearance 303, 1, 0, 1, 1, 1, 1, 1
+1183 L268 texture_object 303, 3
+1186 L269 int_to_float v1000, 1000
+1189 L269 int_to_float v1001, 1000
+1192 L269 int_to_float v1002, 3000
+1195 L269 scale_object 303, v1000, v1001, v1002
+1200 L270 polygon_collision 303
+1202 L272 copy_word v3010, 300
+1205 L272 copy_word v3011, 100
+1208 L274 object_speed 34, 40
+1211 L275 object_speed 33, 40
+1214 L279 equal_int v0, v3005, 2
+1218 L279 if_false v0, @1338
+1221 L281 load_bitmap 'Models/MineSystem.bmp', 3
+1224 L281 get_image 3, 0, 0, 256, 256
+1230 L282 load_object 'Models/MineCart_Level02_Data.3ds', 301
+1233 L283 object_appearance 301, 1, 0, 1, 1, 1, 1, 1
+1242 L283 texture_object 301, 3
+1245 L284 int_to_float v1000, 1000
+1248 L284 int_to_float v1001, 1000
+1251 L284 int_to_float v1002, 3000
+1254 L284 scale_object 301, v1000, v1001, v1002
+1259 L285 polygon_collision 301
+1261 L286 int_to_float v1000, 0
+1264 L286 rotate_object_y 301, v1000
+1267 L286 fix_object_pivot 301
+1269 L288 load_object 'Models/MineCart_Level02.x', 302
+1272 L289 object_appearance 302, 1, 0, 1, 1, 1, 1, 1
+1281 L290 int_to_float v1000, 1000
+1284 L290 int_to_float v1001, 1000
+1287 L290 int_to_float v1002, 3000
+1290 L290 scale_object 302, v1000, v1001, v1002
+1295 L292 load_object 'Models/MineCart_Level01_End.3ds', 303
+1298 L293 object_appearance 303, 1, 0, 1, 1, 1, 1, 1
+1307 L293 texture_object 303, 3
+1310 L294 int_to_float v1000, 1000
+1313 L294 int_to_float v1001, 1000
+1316 L294 int_to_float v1002, 3000
+1319 L294 scale_object 303, v1000, v1001, v1002
+1324 L295 polygon_collision 303
+1326 L297 copy_word v3010, 350
+1329 L297 copy_word v3011, 100
+1332 L299 object_speed 34, 40
+1335 L300 object_speed 33, 40
+1338 L304 equal_int v0, v3005, 3
+1342 L304 if_false v0, @1462
+1345 L306 load_bitmap 'Models/MineSystem.bmp', 3
+1348 L306 get_image 3, 0, 0, 256, 256
+1354 L307 load_object 'Models/MineCart_Level03_Data.3ds', 301
+1357 L308 object_appearance 301, 1, 0, 1, 1, 1, 1, 1
+1366 L308 texture_object 301, 3
+1369 L309 int_to_float v1000, 1000
+1372 L309 int_to_float v1001, 1000
+1375 L309 int_to_float v1002, 3000
+1378 L309 scale_object 301, v1000, v1001, v1002
+1383 L310 polygon_collision 301
+1385 L311 int_to_float v1000, 0
+1388 L311 rotate_object_y 301, v1000
+1391 L311 fix_object_pivot 301
+1393 L313 load_object 'Models/MineCart_Level03.x', 302
+1396 L314 object_appearance 302, 1, 0, 1, 1, 1, 1, 1
+1405 L315 int_to_float v1000, 1000
+1408 L315 int_to_float v1001, 1000
+1411 L315 int_to_float v1002, 3000
+1414 L315 scale_object 302, v1000, v1001, v1002
+1419 L317 load_object 'Models/MineCart_Level01_End.3ds', 303
+1422 L318 object_appearance 303, 1, 0, 1, 1, 1, 1, 1
+1431 L318 texture_object 303, 3
+1434 L319 int_to_float v1000, 1000
+1437 L319 int_to_float v1001, 1000
+1440 L319 int_to_float v1002, 3000
+1443 L319 scale_object 303, v1000, v1001, v1002
+1448 L320 polygon_collision 303
+1450 L322 copy_word v3010, 400
+1453 L322 copy_word v3011, 125
+1456 L324 object_speed 34, 60
+1459 L325 object_speed 33, 60
+1462 L329 equal_int v0, v3005, 4
+1466 L329 if_false v0, @1586
+1469 L331 load_bitmap 'Models/MineSystem.bmp', 3
+1472 L331 get_image 3, 0, 0, 256, 256
+1478 L332 load_object 'Models/MineCart_Level04_Data.3ds', 301
+1481 L333 object_appearance 301, 1, 0, 1, 1, 1, 1, 1
+1490 L333 texture_object 301, 3
+1493 L334 int_to_float v1000, 1000
+1496 L334 int_to_float v1001, 1000
+1499 L334 int_to_float v1002, 3000
+1502 L334 scale_object 301, v1000, v1001, v1002
+1507 L335 polygon_collision 301
+1509 L336 int_to_float v1000, 0
+1512 L336 rotate_object_y 301, v1000
+1515 L336 fix_object_pivot 301
+1517 L338 load_object 'Models/MineCart_Level04.x', 302
+1520 L339 object_appearance 302, 1, 0, 1, 1, 1, 1, 1
+1529 L340 int_to_float v1000, 1000
+1532 L340 int_to_float v1001, 1000
+1535 L340 int_to_float v1002, 3000
+1538 L340 scale_object 302, v1000, v1001, v1002
+1543 L342 load_object 'Models/MineCart_Level01_End.3ds', 303
+1546 L343 object_appearance 303, 1, 0, 1, 1, 1, 1, 1
+1555 L343 texture_object 303, 3
+1558 L344 int_to_float v1000, 1000
+1561 L344 int_to_float v1001, 1000
+1564 L344 int_to_float v1002, 3000
+1567 L344 scale_object 303, v1000, v1001, v1002
+1572 L345 polygon_collision 303
+1574 L347 copy_word v3010, 450
+1577 L347 copy_word v3011, 100
+1580 L349 object_speed 33, 50
+1583 L350 object_speed 34, 50
+1586 L354 equal_int v0, v3005, 5
+1590 L354 if_false v0, @1710
+1593 L356 load_bitmap 'Models/MineSystem.bmp', 3
+1596 L356 get_image 3, 0, 0, 256, 256
+1602 L357 load_object 'Models/MineCart_Level05_Data.3ds', 301
+1605 L358 object_appearance 301, 1, 0, 1, 1, 1, 1, 1
+1614 L358 texture_object 301, 3
+1617 L359 int_to_float v1000, 1000
+1620 L359 int_to_float v1001, 1000
+1623 L359 int_to_float v1002, 3000
+1626 L359 scale_object 301, v1000, v1001, v1002
+1631 L360 polygon_collision 301
+1633 L361 int_to_float v1000, 0
+1636 L361 rotate_object_y 301, v1000
+1639 L361 fix_object_pivot 301
+1641 L363 load_object 'Models/MineCart_Level05.x', 302
+1644 L364 object_appearance 302, 1, 0, 1, 1, 1, 1, 1
+1653 L365 int_to_float v1000, 1000
+1656 L365 int_to_float v1001, 1000
+1659 L365 int_to_float v1002, 3000
+1662 L365 scale_object 302, v1000, v1001, v1002
+1667 L367 load_object 'Models/MineCart_Level01_End.3ds', 303
+1670 L368 object_appearance 303, 1, 0, 1, 1, 1, 1, 1
+1679 L368 texture_object 303, 3
+1682 L369 int_to_float v1000, 1000
+1685 L369 int_to_float v1001, 1000
+1688 L369 int_to_float v1002, 3000
+1691 L369 scale_object 303, v1000, v1001, v1002
+1696 L370 polygon_collision 303
+1698 L372 copy_word v3010, 500
+1701 L372 copy_word v3011, 100
+1704 L374 object_speed 34, 50
+1707 L375 object_speed 33, 50
+1710 L380 equal_int v0, v3005, 6
+1714 L380 if_false v0, @1834
+1717 L382 load_bitmap 'Models/MineSystem.bmp', 3
+1720 L382 get_image 3, 0, 0, 256, 256
+1726 L383 load_object 'Models/MineCart_Level06_Data.3ds', 301
+1729 L384 object_appearance 301, 1, 0, 1, 1, 1, 1, 1
+1738 L384 texture_object 301, 3
+1741 L385 int_to_float v1000, 1000
+1744 L385 int_to_float v1001, 1000
+1747 L385 int_to_float v1002, 3000
+1750 L385 scale_object 301, v1000, v1001, v1002
+1755 L386 polygon_collision 301
+1757 L387 int_to_float v1000, 0
+1760 L387 rotate_object_y 301, v1000
+1763 L387 fix_object_pivot 301
+1765 L389 load_object 'Models/MineCart_Level06.x', 302
+1768 L390 object_appearance 302, 1, 0, 1, 1, 1, 1, 1
+1777 L391 int_to_float v1000, 1200
+1780 L391 int_to_float v1001, 1000
+1783 L391 int_to_float v1002, 3000
+1786 L391 scale_object 302, v1000, v1001, v1002
+1791 L393 load_object 'Models/MineCart_Level01_End.3ds', 303
+1794 L394 object_appearance 303, 1, 0, 1, 1, 1, 1, 1
+1803 L394 texture_object 303, 3
+1806 L395 int_to_float v1000, 1000
+1809 L395 int_to_float v1001, 1000
+1812 L395 int_to_float v1002, 3000
+1815 L395 scale_object 303, v1000, v1001, v1002
+1820 L396 polygon_collision 303
+1822 L398 copy_word v3010, 600
+1825 L398 copy_word v3011, 100
+1828 L400 object_speed 34, 50
+1831 L401 object_speed 33, 50
+1834 L408 play_sound 37
+1836 L408 loop_sound 37
+1838 L409 copy_word v3012, 0
+1841 L410 show_object 388
+1843 L410 show_object 387
+1845 L413 copy_word v3011, 140
+1848 L414 object_speed 34, 61
+1851 L415 object_speed 33, 61
+1854 L416 copy_word v3013, 0
+1857 L417 copy_word v3014, 0
+1860 L418 copy_word v3015, 0
+1863 L428 add_int v0, v3014, v3015
+1867 L428 multiply_int_float v1000, v0, 0.25
+1871 L428 int_to_float v1001, 2500
+1874 L428 int_to_float v1002, -4000
+1877 L428 position_camera v1000, v1001, v1002
+1881 L429 add_int v0, v3014, v3015
+1885 L429 multiply_int_float v1000, v0, 0.75
+1889 L429 int_to_float v1001, 2000
+1892 L429 int_to_float v1002, 0
+1895 L429 point_camera v1000, v1001, v1002
+1899 L432 add_int v0, v3012, 2
+1903 L432 copy_word v3012, v0
+1906 L433 greater_int v0, v3012, v3010
+1910 L433 if_false v0, @1920
+1913 L433 subtract_int v0, v3012, 2
+1917 L433 copy_word v3012, v0
+1920 L435 equal_int v0, v3012, 4
+1924 L435 if_false v0, @1951
+1927 L436 show_object 25
+1929 L436 play_sound 22
+1931 L436 wait 700
+1933 L437 show_object 26
+1935 L437 hide_object 25
+1937 L437 play_sound 23
+1939 L437 wait 700
+1941 L438 show_object 27
+1943 L438 hide_object 26
+1945 L438 play_sound 24
+1947 L438 wait 700
+1949 L439 hide_object 27
+1951 L443 divide_int_float v1000, v3012, 1.2000000476837158
+1955 L443 int_float v0, v1000
+1958 L443 copy_word v3016, v0
+1961 L444 multiply_int_float v1000, v3017, -0.0010000000474974513
+1965 L444 int_to_float v1001, 0
+1968 L444 scroll_object_texture 388, v1000, v1001
+1972 L445 multiply_int_float v1000, v3016, 0.0010000000474974513
+1976 L445 int_to_float v1001, 0
+1979 L445 scroll_object_texture 388, v1000, v1001
+1983 L446 copy_word v3017, v3016
+1986 L450 escape_key v0
+1988 L450 equal_int v1, v0, 1
+1992 L450 if_false v1, @2020
+1995 L451 multiply_int_float v1000, v3017, -0.0010000000474974513
+1999 L451 int_to_float v1001, 0
+2002 L451 scroll_object_texture 388, v1000, v1001
+2006 L452 copy_word v3017, 0
+2009 L452 copy_word v3016, 0
+2012 L453 play_sound 21
+2014 L453 wait 200
+2016 L454 gosub @2951
+2018 L454 goto @161
+2020 L459 space_key v0
+2022 L459 equal_int v1, v0, 1
+2026 L459 equal_int v2, v3018, 0
+2030 L459 and_int v3, v1, v2
+2034 L459 if_false v3, @2050
+2037 L460 copy_word v3018, 5
+2040 L460 play_object 34, 20, 60
+2044 L460 play_object 33, 20, 60
+2048 L460 gosub @2793
+2050 L463 left_key v0
+2052 L463 equal_int v1, v0, 1
+2056 L463 equal_int v2, v3018, 0
+2060 L463 and_int v3, v1, v2
+2064 L463 if_false v3, @2080
+2067 L464 copy_word v3018, -1
+2070 L464 play_object 34, 20, 60
+2074 L464 play_object 33, 20, 60
+2078 L464 gosub @2793
+2080 L467 right_key v0
+2082 L467 equal_int v1, v0, 1
+2086 L467 equal_int v2, v3018, 0
+2090 L467 and_int v3, v1, v2
+2094 L467 if_false v3, @2110
+2097 L468 copy_word v3018, 1
+2100 L468 play_object 34, 20, 60
+2104 L468 play_object 33, 20, 60
+2108 L468 gosub @2793
+2110 L472 object_playing v0, 34
+2113 L472 equal_int v1, v0, 0
+2117 L472 if_false v1, @2132
+2120 L473 copy_word v3018, 0
+2123 L473 loop_object 33, 0, 20
+2127 L473 sound_volume 37, 100
+2130 L474 else @2135
+2132 L475 sound_volume 37, 0
+2135 L479 object_frame v1000, 34
+2138 L479 greater_float_int v0, v1000, 188
+2142 L479 equal_int v1, v3018, -99
+2146 L479 and_int v2, v1, v0
+2150 L479 if_false v2, @2155
+2153 L479 goto @2827
+2155 L482 equal_int v0, v3018, 1
+2159 L482 if_false v0, @2169
+2162 L482 add_int v0, v3014, v3011
+2166 L482 copy_word v3014, v0
+2169 L483 greater_int v0, v3014, 2000
+2173 L483 if_false v0, @2191
+2176 L483 copy_word v3018, 0
+2179 L483 copy_word v3014, 0
+2182 L483 add_int v0, v3015, 2000
+2186 L483 copy_word v3015, v0
+2189 L483 gosub @2748
+2191 L485 equal_int v0, v3018, -1
+2195 L485 if_false v0, @2205
+2198 L485 subtract_int v0, v3014, v3011
+2202 L485 copy_word v3014, v0
+2205 L486 less_int v0, v3014, -2000
+2209 L486 if_false v0, @2227
+2212 L486 copy_word v3018, 0
+2215 L486 copy_word v3014, 0
+2218 L486 subtract_int v0, v3015, 2000
+2222 L486 copy_word v3015, v0
+2225 L486 gosub @2748
+2227 L488 object_frame v1000, 34
+2230 L488 greater_float_int v0, v1000, 59
+2234 L488 equal_int v1, v3018, 5
+2238 L488 and_int v2, v1, v0
+2242 L488 if_false v2, @2247
+2245 L488 gosub @2748
+2247 L492 multiply_int v0, v3012, -1
+2251 L492 add_int v1, v3013, v0
+2255 L492 copy_word v3013, v1
+2258 L495 add_int v0, v3014, v3015
+2262 L495 multiply_int_float v1000, v0, 0.75
+2266 L495 int_to_float v1001, 1500
+2269 L495 int_to_float v1002, 2000
+2272 L495 position_light 1, v1000, v1001, v1002
+2277 L500 int_to_float v1000, -500
+2280 L500 int_to_float v1001, 0
+2283 L500 int_to_float v1002, v3013
+2286 L500 position_object 301, v1000, v1001, v1002
+2291 L501 int_to_float v1000, -500
+2294 L501 int_to_float v1001, 0
+2297 L501 int_to_float v1002, v3013
+2300 L501 position_object 302, v1000, v1001, v1002
+2305 L502 int_to_float v1000, -500
+2308 L502 int_to_float v1001, 0
+2311 L502 int_to_float v1002, v3013
+2314 L502 position_object 303, v1000, v1001, v1002
+2319 L506 equal_int v0, v3019, 1
+2323 L506 if_false v0, @2336
+2326 L506 subtract_int v0, v3020, 100
+2330 L506 copy_word v3020, v0
+2333 L506 copy_word v3018, 10
+2336 L507 less_int v0, v3020, -5000
+2340 L507 if_false v0, @2426
+2343 L508 copy_word v3020, 0
+2346 L508 copy_word v3018, 0
+2349 L508 copy_word v3013, 0
+2352 L508 copy_word v3015, 0
+2355 L508 copy_word v3012, 0
+2358 L509 equal_int v0, v3005, 1
+2362 L509 if_false v0, @2368
+2365 L509 copy_word v3012, 0
+2368 L510 equal_int v0, v3005, 2
+2372 L510 if_false v0, @2378
+2375 L510 copy_word v3012, 0
+2378 L511 equal_int v0, v3005, 3
+2382 L511 if_false v0, @2388
+2385 L511 copy_word v3012, 0
+2388 L512 equal_int v0, v3005, 4
+2392 L512 if_false v0, @2398
+2395 L512 copy_word v3012, 0
+2398 L513 equal_int v0, v3005, 5
+2402 L513 if_false v0, @2408
+2405 L513 copy_word v3012, 0
+2408 L514 equal_int v0, v3005, 6
+2412 L514 if_false v0, @2418
+2415 L514 copy_word v3012, 0
+2418 L515 copy_word v3019, 0
+2421 L515 copy_word v3014, 0
+2424 L515 goto @1863
+2426 L519 add_int v0, v3014, v3015
+2430 L519 int_to_float v1000, v0
+2433 L519 int_to_float v1001, v3020
+2436 L519 int_to_float v1002, 0
+2439 L519 position_object 33, v1000, v1001, v1002
+2444 L520 add_int v0, v3014, v3015
+2448 L520 int_to_float v1000, v0
+2451 L520 int_to_float v1001, v3020
+2454 L520 int_to_float v1002, 0
+2457 L520 position_object 34, v1000, v1001, v1002
+2462 L521 add_int v0, v3014, v3015
+2466 L521 int_to_float v1000, v0
+2469 L521 int_to_float v1001, -50
+2472 L521 int_to_float v1002, 0
+2475 L521 position_object 35, v1000, v1001, v1002
+2480 L524 equal_int v0, v3018, 0
+2484 L524 if_false v0, @2516
+2487 L525 object_collision v0, 35, 301
+2491 L525 copy_word v3021, v0
+2494 L526 equal_int v0, v3019, 0
+2498 L526 not_equal_int v1, v3021, 1
+2502 L526 and_int v2, v0, v1
+2506 L526 if_false v2, @2516
+2509 L527 play_sound 38
+2511 L527 copy_word v3019, 1
+2514 L528 else @2516
+2516 L534 object_hit v0, 303, 35
+2520 L534 equal_int v1, v0, 1
+2524 L534 if_false v1, @2529
+2527 L534 play_sound 25
+2529 L535 equal_int v0, v3005, 1
+2533 L535 if_false v0, @2565
+2536 L536 less_int v0, v3013, -587000
+2540 L536 not_equal_int v1, v3018, -99
+2544 L536 and_int v2, v1, v0
+2548 L536 if_false v2, @2565
+2551 L536 play_object 34, 60, 300
+2555 L536 copy_word v3018, -99
+2558 L536 object_speed 34, 40
+2561 L536 show_object 24
+2563 L536 play_sound 25
+2565 L538 equal_int v0, v3005, 2
+2569 L538 if_false v0, @2601
+2572 L539 less_int v0, v3013, -588000
+2576 L539 not_equal_int v1, v3018, -99
+2580 L539 and_int v2, v1, v0
+2584 L539 if_false v2, @2601
+2587 L539 play_object 34, 60, 300
+2591 L539 copy_word v3018, -99
+2594 L539 object_speed 34, 40
+2597 L539 show_object 24
+2599 L539 play_sound 25
+2601 L541 equal_int v0, v3005, 3
+2605 L541 if_false v0, @2637
+2608 L542 less_int v0, v3013, -669000
+2612 L542 not_equal_int v1, v3018, -99
+2616 L542 and_int v2, v1, v0
+2620 L542 if_false v2, @2637
+2623 L542 play_object 34, 60, 300
+2627 L542 copy_word v3018, -99
+2630 L542 object_speed 34, 40
+2633 L542 show_object 24
+2635 L542 play_sound 25
+2637 L544 equal_int v0, v3005, 4
+2641 L544 if_false v0, @2673
+2644 L545 less_int v0, v3013, -668000
+2648 L545 not_equal_int v1, v3018, -99
+2652 L545 and_int v2, v1, v0
+2656 L545 if_false v2, @2673
+2659 L545 play_object 34, 60, 300
+2663 L545 copy_word v3018, -99
+2666 L545 object_speed 34, 40
+2669 L545 show_object 24
+2671 L545 play_sound 25
+2673 L547 equal_int v0, v3005, 5
+2677 L547 if_false v0, @2709
+2680 L548 less_int v0, v3013, -810000
+2684 L548 not_equal_int v1, v3018, -99
+2688 L548 and_int v2, v1, v0
+2692 L548 if_false v2, @2709
+2695 L548 play_object 34, 60, 300
+2699 L548 copy_word v3018, -99
+2702 L548 object_speed 34, 40
+2705 L548 show_object 24
+2707 L548 play_sound 25
+2709 L550 equal_int v0, v3005, 5
+2713 L550 if_false v0, @2745
+2716 L551 less_int v0, v3013, -921000
+2720 L551 not_equal_int v1, v3018, -99
+2724 L551 and_int v2, v1, v0
+2728 L551 if_false v2, @2745
+2731 L551 play_object 34, 60, 300
+2735 L551 copy_word v3018, -99
+2738 L551 object_speed 34, 40
+2741 L551 show_object 24
+2743 L551 play_sound 25
+2745 L556 sync 
+2746 L557 goto @1863
+2748 L563 object_collision v0, 35, 301
+2752 L563 equal_int v1, v0, 1
+2756 L563 if_false v1, @2792
+2759 L564 rnd v0, 9
+2762 L564 copy_word v3022, v0
+2765 L565 less_int v0, v3022, 8
+2769 L565 if_false v0, @2774
+2772 L565 play_sound 27
+2774 L566 equal_int v0, v3022, 8
+2778 L566 if_false v0, @2783
+2781 L566 play_sound 28
+2783 L567 equal_int v0, v3022, 9
+2787 L567 if_false v0, @2792
+2790 L567 play_sound 29
+2792 L569 return 
+2793 L573 rnd v0, 9
+2796 L573 copy_word v3022, v0
+2799 L574 less_int v0, v3022, 8
+2803 L574 if_false v0, @2808
+2806 L574 play_sound 30
+2808 L575 equal_int v0, v3022, 8
+2812 L575 if_false v0, @2817
+2815 L575 play_sound 31
+2817 L576 equal_int v0, v3022, 9
+2821 L576 if_false v0, @2826
+2824 L576 play_sound 32
+2826 L577 return 
+2827 L581 copy_word v3013, 0
+2830 L582 hide_object 24
+2832 L583 play_object 34, 0, 0
+2836 L584 less_int v0, v3000, 2
+2840 L584 equal_int v1, v3005, 1
+2844 L584 and_int v2, v1, v0
+2848 L584 if_false v2, @2854
+2851 L584 copy_word v3000, 2
+2854 L585 less_int v0, v3000, 3
+2858 L585 equal_int v1, v3005, 2
+2862 L585 and_int v2, v1, v0
+2866 L585 if_false v2, @2872
+2869 L585 copy_word v3000, 3
+2872 L586 less_int v0, v3000, 4
+2876 L586 equal_int v1, v3005, 3
+2880 L586 and_int v2, v1, v0
+2884 L586 if_false v2, @2890
+2887 L586 copy_word v3000, 4
+2890 L587 less_int v0, v3000, 5
+2894 L587 equal_int v1, v3005, 4
+2898 L587 and_int v2, v1, v0
+2902 L587 if_false v2, @2908
+2905 L587 copy_word v3000, 5
+2908 L588 less_int v0, v3000, 6
+2912 L588 equal_int v1, v3005, 5
+2916 L588 and_int v2, v1, v0
+2920 L588 if_false v2, @2926
+2923 L588 copy_word v3000, 6
+2926 L589 equal_int v0, v3005, 6
+2930 L589 if_false v0, @2940
+2933 L589 copy_word v3000, 6
+2936 L589 gosub @2951
+2938 L589 goto @161
+2940 L590 gosub @3010
+2942 L591 add_int v0, v3005, 1
+2946 L591 copy_word v3005, v0
+2949 L592 goto @1090
+2951 L597 subtract_int v0, 1, 1
+2955 L597 copy_word v3002, v0
+2958 L597 for_step v3002, 10000, 1, @2978
+2963 L597 object_exists v0, v3002
+2966 L597 equal_int v1, v0, 1
+2970 L597 if_false v1, @2975
+2973 L597 delete_object v3002
+2975 L598 next v3002, @2958
+2978 L599 subtract_int v0, 1, 1
+2982 L599 copy_word v3002, v0
+2985 L599 for_step v3002, 31, 1, @3005
+2990 L599 bitmap_exists v0, v3002
+2993 L599 equal_int v1, v0, 1
+2997 L599 if_false v1, @3002
+3000 L599 delete_bitmap v3002
+3002 L600 next v3002, @2985
+3005 L601 stop_sound 37
+3007 L602 delete_light 1
+3009 L604 return 
+3010 L609 delete_file 'Screen_Selection\\Data.txt'
+3012 L610 open_write 17, 'Screen_Selection\\Data.txt'
+3015 L611 str_int v2000, v3000
+3018 L611 copy_string v7000, v2000
+3021 L612 write_string 17, v7000
+3024 L613 close_file 17
+3026 L614 return 
+3027 L618 delete_file 'Screen_Selection\\End_Data.txt'
+3029 L619 open_write 7, 'Screen_Selection\\End_Data.txt'
+3032 L620 str_int v2000, v3013
+3035 L620 copy_string v7000, v2000
+3038 L621 write_string 7, v7000
+3041 L622 close_file 7
+3043 L623 return 
+3044 L626 end 
+3045 L629 end 

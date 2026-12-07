@@ -1,0 +1,4 @@
+assimp_py==1.2.0
+numpy>=1.26,<3
+Pillow>=10,<13
+miniaudio==1.73

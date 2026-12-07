@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tito IndexedDB verification</title>
+<!-- Copy next to tito.js as check-storage.html and serve over HTTP. -->
+<h1>Tito IndexedDB verification</h1>
+<p id="result">Loading WebAssembly and persistent filesystem…</p>
+<canvas id="canvas" width="800" height="600" tabindex="0"></canvas>
+<script>
+var Module = {
+  canvas: document.getElementById('canvas'),
+  arguments: ['--assets','/assets','--save','/save','--frames','1','--fast'],
+  onRuntimeInitialized: function () {
+    // Run after the initial IDBFS load callback has finished unwinding.
+    setTimeout(function () {
+    var label = document.getElementById('result');
+    var key = 'tito-idb-check-20261207';
+    var path = '/save/.storage-check';
+    try {
+      if (sessionStorage.getItem(key)) {
+        if (FS.readFile(path, {encoding:'utf8'}) !== 'Tito storage verification') throw Error('Stored bytes differ');
+        FS.unlink(path);
+        FS.syncfs(false, function (error) {
+          sessionStorage.removeItem(key);
+          label.textContent = error ? 'FAIL: cleanup ' + error : 'PASS: bytes persisted in IndexedDB across a full page reload; probe removed.';
+        });
+      } else {
+        FS.writeFile(path, 'Tito storage verification');
+        FS.syncfs(false, function (error) {
+          if (error) { label.textContent='FAIL: '+error; return; }
+          sessionStorage.setItem(key,'1');
+          location.reload();
+        });
+      }
+    } catch (error) { label.textContent='FAIL: '+error; }
+    }, 0);
+  }
+};
+</script>
+<script src="tito.js"></script>

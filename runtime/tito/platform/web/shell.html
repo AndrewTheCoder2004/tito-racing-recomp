@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Tito Mine Cart Racing</title>
+  <style>
+    html,body{margin:0;background:#101419;color:#e9edf0;font:16px system-ui,sans-serif}
+    main{max-width:1067px;margin:auto;padding:12px}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#000;touch-action:none}
+    .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+    button{font:inherit;padding:9px 14px;border:1px solid #657482;border-radius:6px;background:#273340;color:inherit;cursor:pointer}
+    p{color:#bbc6d0;font-size:.9rem;line-height:1.5}
+    #status{flex:1}
+  </style>
+</head>
+<body>
+<main>
+  <div class="toolbar"><strong>Tito Mine Cart Racing</strong><span id="status">Loading game…</span><button id="fullscreen" type="button">Fullscreen</button></div>
+  <canvas id="canvas" width="800" height="600" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+  <p>Choose a level with its button or keys 1–6. Left/Right: change tracks · Space: jump · Escape: menu. On touchscreens, use LEFT, RIGHT, JUMP, and MENU. Click the game to enable sound. Progress saves in this browser.</p>
+</main>
+<script>
+var Module = {
+  canvas: document.getElementById('canvas'),
+  arguments: ['--assets','/assets','--save','/save','--buttons'],
+  setStatus: function(message) { document.getElementById('status').textContent=message || 'Ready'; },
+  onRuntimeInitialized: function() { document.getElementById('status').textContent='Ready'; Module.canvas.focus(); },
+  printErr: function(message) { console.error(message); }
+};
+document.getElementById('fullscreen').onclick=function(){if(Module.requestFullscreen)Module.requestFullscreen(false,true);};
+window.addEventListener('keydown',function(e){if(['ArrowLeft','ArrowRight',' ','Escape'].includes(e.key))e.preventDefault();});
+Module.canvas.addEventListener('pointerdown',function(){Module.canvas.focus();});
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

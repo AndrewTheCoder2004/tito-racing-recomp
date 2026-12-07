@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+def sdlSource = providers.gradleProperty('sdl2Dir').orNull
+def mediaSource = providers.gradleProperty('titoAssets').orNull
+def nativeSource = providers.gradleProperty('titoNative').orNull
+def generatedSource = providers.gradleProperty('titoGenerated').orNull
+if (!sdlSource || !mediaSource) throw new GradleException('Pass -Psdl2Dir=<SDL2 source> -PtitoAssets=<converted assets> (see runtime/tito/README.md)')
+android {
+    namespace 'org.titorecomp.racing'
+    compileSdk 35
+    ndkVersion '26.1.10909125'
+    defaultConfig {
+        applicationId 'org.titorecomp.racing'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        ndk { abiFilters 'arm64-v8a' }
+        if (!nativeSource) externalNativeBuild {
+            cmake {
+                arguments '-DTITO_PREPARE_ASSETS=OFF', "-DTITO_SDL_SOURCE_DIR=${sdlSource}", "-DTITO_ASSETS_DIR=${mediaSource}"
+                if (generatedSource) arguments '-DTITO_REGENERATE_PROGRAM=OFF', "-DTITO_GENERATED_DIR=${generatedSource}"
+                targets 'main', 'SDL2'
+            }
+        }
+    }
+    if (!nativeSource) externalNativeBuild { cmake { path file('../../../CMakeLists.txt'); version '3.22.1' } }
+    sourceSets.main {
+        java.srcDir "${sdlSource}/android-project/app/src/main/java"
+        assets.srcDir layout.buildDirectory.dir('generated/titoAssets')
+        if (nativeSource) jniLibs.srcDir nativeSource
+    }
+}
+tasks.register('copyTitoAssets', Sync) {
+    from mediaSource
+    into layout.buildDirectory.dir('generated/titoAssets/tito')
+}
+tasks.named('preBuild').configure { dependsOn 'copyTitoAssets' }
